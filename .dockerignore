@@ -1,0 +1,38 @@
+# Contesto di build minimo. node_modules va escluso SEMPRE: `npm ci` lo ricrea
+# dentro il container con i binari giusti per l'architettura dell'immagine.
+
+# --- dipendenze e artefatti ---
+node_modules/
+dist/
+.angular/
+out-tsc/
+tmp/
+coverage/
+
+# --- versionamento ed editor ---
+.git/
+.gitignore
+.idea/
+.vscode/
+*.swp
+.history/
+
+# --- test e configurazioni non usate dalla build di produzione ---
+tsconfig.spec.json
+**/*.spec.ts
+__screenshots__/
+proxy.conf.json
+
+# --- ambiente locale ---
+.env
+.env.*
+!.env.example
+
+# --- documentazione e log ---
+*.md
+*.log
+npm-debug.log*
+Dockerfile
+.dockerignore
+.editorconfig
+.prettierrc

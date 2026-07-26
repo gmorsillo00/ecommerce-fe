@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aurelia — Borse in pelle, fatte per durare</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Aurelia: borse da donna in pelle conciata e cucita in Toscana. Poche linee, tenute in catalogo per anni. Spedizione assicurata gratuita sopra 300 €, resi entro 30 giorni."
+    />
+    <!-- I due theme-color sono esattamente `--surface` dei due temi (#faf7f3 / #140f0d):
+         la barra del browser continua la pagina invece di interromperla. -->
+    <meta name="theme-color" content="#140f0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf7f3" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://picsum.photos" />
+    <script>
+      // Tema applicato prima del primo paint: evita il lampo di bianco su chi usa il dark.
+      // Inline e sincrono per necessità; l'SSR non esegue questo blocco.
+      // La chiave resta `alba.theme`: è definita in core/platform/platform-storage.service.ts
+      // (STORAGE_KEYS) e rinominarla qui da sola scollegherebbe lo switch del tema.
+      (function () {
+        try {
+          var saved = localStorage.getItem('alba.theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.dataset['theme'] = dark ? 'dark' : 'light';
+        } catch (e) {
+          /* localStorage non disponibile: si resta sul tema chiaro */
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-surface text-default antialiased">
+    <app-root></app-root>
+  </body>
+</html>

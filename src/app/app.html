@@ -1,0 +1,25 @@
+<!--
+  Struttura della pagina. L'ordine dei landmark conta per chi naviga con la tastiera o con
+  uno screen reader: salto al contenuto, header, main, footer, e solo dopo gli strati
+  sovrapposti (pannello carrello, notifiche).
+-->
+
+<!-- Salta la navigazione: visibile solo quando riceve il focus -->
+<a
+  href="#contenuto"
+  class="sr-only rounded-full bg-brand px-4 py-2 text-sm font-medium text-on-brand focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+>
+  Salta al contenuto
+</a>
+
+<app-header />
+
+<main id="contenuto" class="flex-1" tabindex="-1">
+  <router-outlet />
+</main>
+
+<app-footer />
+
+<!-- Strati sovrapposti: uno solo per tipo in tutta l'applicazione. -->
+<app-cart-drawer />
+<ui-toast-host />
