@@ -97,8 +97,8 @@ dal repo):
 
 ## Contesto
 
-- Remote: Bitbucket `morsillo/personal-ecommerce-fe` (mirror; GitHub in dismissione).
-- Parte dell'infrastruttura personale in `~/projects/personal/` e documentata su Confluence (Personal Hub).
+- Remote: GitHub `gmorsillo00/ecommerce-fe` (`origin`); copia su Bitbucket `morsillo/personal-ecommerce-fe` come remote `bitbucket`, secondario.
+- Parte dell'infrastruttura personale in `~/projects/personal/` (vedi il README lì).
 - Backend abbinato: `ecommerce-be` (Bitbucket `morsillo/personal-ecommerce-be`),
   FastAPI + SQLModel + PostgreSQL, espone `/api/v1` sulla `:8000`.
 - Segreti/credenziali: SOLO in `~/projects/personal/secrets/`, mai nel repo.
