@@ -88,8 +88,8 @@ dal repo):
 
 ## CI / versioning / branch
 
-- **CI**: nessuna pipeline nel repo (nessun `.github/workflows`, nessun
-  `bitbucket-pipelines.yml`) — da chiarire se aggiungerne una.
+- **CI**: nessuna pipeline nel repo (nessun `.github/workflows`) — da chiarire
+  se aggiungerne una come GitHub Actions.
 - **Branch**: attualmente solo `main`. Regola generale: lavorare su un branch
   dedicato, mai committare dritto su `main`; eseguire `npm test` e il lint
   (Prettier, `printWidth` 100, single quote) prima di proporre un commit.
@@ -97,8 +97,9 @@ dal repo):
 
 ## Contesto
 
-- Remote: GitHub `gmorsillo00/ecommerce-fe` (`origin`); copia su Bitbucket `morsillo/personal-ecommerce-fe` come remote `bitbucket`, secondario.
+- Remote: GitHub `gmorsillo00/ecommerce-fe` (`origin`). Unico remote: la copia su
+  Bitbucket è stata eliminata il 2026-11-28.
 - Parte dell'infrastruttura personale in `~/projects/personal/` (vedi il README lì).
-- Backend abbinato: `ecommerce-be` (Bitbucket `morsillo/personal-ecommerce-be`),
+- Backend abbinato: `ecommerce-be` (GitHub `gmorsillo00/ecommerce-be`),
   FastAPI + SQLModel + PostgreSQL, espone `/api/v1` sulla `:8000`.
 - Segreti/credenziali: SOLO in `~/projects/personal/secrets/`, mai nel repo.
